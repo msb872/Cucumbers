@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#176b45">
+<meta name="description" content="ثبت و مدیریت محموله‌های ورودی خیار سبز">
+<title>محموله خیار سبز</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app">
+<header class="app-header"><div><h1>محموله خیار سبز</h1><p>ثبت و مدیریت محموله‌های ورودی</p></div><div class="header-tools"><button id="zoomDownBtn" class="zoom-btn" type="button" title="کوچک‌تر">−</button><button id="zoomResetBtn" class="zoom-btn zoom-label" type="button" title="اندازه استاندارد">۱۰۰٪</button><button id="zoomUpBtn" class="zoom-btn" type="button" title="بزرگ‌تر">+</button><div class="header-icon">🥒</div></div></header>
+<nav class="tabs" aria-label="بخش‌های برنامه">
+<button class="tab active" data-tab="entry">ثبت محموله</button><button class="tab" data-tab="history">سوابق</button><button class="tab" data-tab="summary">تجمیعی</button>
+</nav>
+<section id="entryTab" class="tab-content active">
+<section class="card"><div class="section-title"><span class="number">۱</span><div><h2>مشخصات محموله</h2><p class="note">تاریخ و روز هفته خودکار ثبت می‌شود.</p></div></div>
+<div class="date-box"><label for="shipmentDate" class="date-label">تاریخ محموله</label><input id="shipmentDate" class="date-picker" type="date"><b id="selectedPersianDate">تاریخ را انتخاب کنید</b><small id="autoTime">زمان ثبت: --:--</small></div>
+<div class="form-grid"><label><span>فرستنده</span><input id="sender" list="senderList" autocomplete="off" type="text" placeholder="نام فرستنده"></label><label><span>راننده</span><input id="driver" list="driverList" autocomplete="off" type="text" placeholder="نام راننده"></label><label class="full"><span>شماره خودرو</span><input id="vehicle" list="vehicleList" autocomplete="off" type="text" placeholder="شماره خودرو"></label></div></section>
+<section class="card"><div class="section-title"><span class="number">۲</span><div><h2>مقادیر دریافتی</h2><p class="note">وزن هر درجه را در مبدأ و مقصد وارد کنید؛ اختلاف و درصد تغییر خودکار محاسبه می‌شود.</p></div></div>
+<div class="receive-table">
+<div class="receive-head"><span>درجه</span><span>مبدأ (kg)</span><span>مقصد (kg)</span><span>اختلاف / تغییر٪</span></div>
+<div class="receive-row" data-grade-row="خیار ویژه">
+<span class="grade-name">ویژه</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار ویژه" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار ویژه" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div><div class="receive-row" data-grade-row="خیار ممتاز">
+<span class="grade-name">ممتاز</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار ممتاز" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار ممتاز" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div><div class="receive-row" data-grade-row="خیار درجه ۱">
+<span class="grade-name">درجه ۱</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار درجه ۱" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار درجه ۱" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div><div class="receive-row" data-grade-row="خیار درجه ۲">
+<span class="grade-name">درجه ۲</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار درجه ۲" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار درجه ۲" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div><div class="receive-row" data-grade-row="خیار درجه ۳">
+<span class="grade-name">درجه ۳</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار درجه ۳" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار درجه ۳" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div><div class="receive-row" data-grade-row="خیار برگشتی">
+<span class="grade-name">برگشتی</span>
+<div class="receive-input"><input class="weight-input origin-input" data-grade="خیار برگشتی" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="receive-input"><input class="weight-input destination-input" data-grade="خیار برگشتی" type="number" min="0" step="0.01" inputmode="decimal" placeholder="۰"><b>kg</b></div>
+<div class="change-box"><b class="change-value">۰</b><small class="change-percent">۰٪</small></div>
+</div>
+<div class="receive-total">
+<span>مجموع کل</span>
+<div><b id="originTotal">۰</b> kg</div>
+<div><b id="destinationTotal">۰</b> kg</div>
+<div><b id="changeTotal">۰</b> kg<br><small id="changePercentTotal">۰٪</small></div>
+</div>
+</div></section>
+<div class="actions"><button id="saveBtn" class="btn primary">ثبت محموله</button><button id="clearBtn" class="btn ghost">پاک کردن</button></div>
+</section>
+<section id="historyTab" class="tab-content"><section class="card"><div class="section-title compact"><div><h2>سوابق محموله‌ها</h2><p class="note">اطلاعات روی همین دستگاه ذخیره می‌شود.</p></div></div><div class="search"><input id="searchInput" type="search" placeholder="جستجو فرستنده، راننده یا خودرو"><button id="clearSearchBtn">پاک کردن</button></div><div class="stats"><div><small>تعداد</small><b id="shipmentCount">۰</b></div><div><small>مجموع</small><b><span id="historyTotal">۰</span> kg</b></div></div><div id="historyList" class="history-list"></div><div id="historyEmpty" class="empty">هنوز محموله‌ای ثبت نشده است.</div></section></section>
+<section id="summaryTab" class="tab-content"><section class="card"><div class="section-title compact"><div><h2>گزارش تجمیعی</h2><p class="note">مجموع همه محموله‌های ثبت‌شده</p></div></div><div class="grand-total"><small>مجموع مقصد</small><strong><span id="summaryTotal">۰</span> kg</strong><small id="summaryOriginTotal" class="summary-sub">مبدأ: ۰ kg | اختلاف: ۰ kg | تغییر: ۰٪</small></div><div id="gradeSummary" class="grade-summary"></div><div class="summary-actions"><button id="shareSummaryBtn" class="btn share">اشتراک‌گذاری گزارش</button><button id="exportAllBtn" class="btn secondary">خروجی کل گزارشات</button><button id="clearMasterBtn" class="btn secondary">پاک کردن فهرست‌های ذخیره‌شده</button><button id="deleteAllBtn" class="btn danger">پاک کردن سوابق (اختیاری)</button></div>
+<div class="backup-box"><div class="section-title compact"><div><h2>پشتیبان‌گیری و بازیابی</h2><p class="note">فایل JSON را نگهداری و بعداً دوباره بارگذاری کنید.</p></div></div><div class="backup-actions-main"><button id="backupNowBtn" class="btn secondary">📅 پشتیبان روز</button><button id="backupFullBtn" class="btn secondary">📦 پشتیبان کامل</button><button id="exportExcelBtn" class="btn excel">📊 خروجی اکسل</button></div>
+<div class="restore-upload-box"><label for="backupFileInput" class="upload-backup-btn">📥 انتخاب فایل پشتیبان</label><input id="backupFileInput" type="file" accept=".json,application/json" hidden><p id="backupFileName" class="note">هنوز فایل پشتیبانی انتخاب نشده است.</p><button id="restoreSelectedBtn" class="btn restore" disabled>↩️ بازگشت پشتیبان انتخاب‌شده</button></div><div id="backupPreview" class="backup-preview hidden"></div>
+<div class="section-title compact daily-title"><div><h2>پشتیبان‌های روزانه موجود</h2><p class="note">برای نگهداری سوابق داخلی برنامه.</p></div></div><div id="dailyBackupList" class="history-list"></div><div id="dailyBackupEmpty" class="empty">هنوز پشتیبان روزانه‌ای ایجاد نشده است.</div></div></section></section>
+<section id="reportSection" class="card report hidden"><div class="report-head"><div><h2>گزارش محموله</h2><p class="note">آماده ارسال</p></div><span>خیار سبز</span></div><pre id="reportText"></pre><div class="report-actions"><button id="shareReportBtn" class="btn share">اشتراک‌گذاری</button><button id="copyBtn" class="btn secondary">کپی</button><button id="closeReportBtn" class="btn ghost">بستن</button></div></section>
+<div id="message" class="message"></div><footer>نسخه ۴.۰ تفکیک‌شده • Mobile First • آفلاین<br>نویسنده: مصیب خانی</footer>
+</main>
+<datalist id="senderList"></datalist><datalist id="driverList"></datalist><datalist id="vehicleList"></datalist>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
